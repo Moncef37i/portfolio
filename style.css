@@ -25,8 +25,8 @@ html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden;
 #galaxy-canvas { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; }
 
 /* CURSOR */
-#cur { position: fixed; border-radius: 50%; width: 14px; height: 14px; background: var(--blue); border: none; pointer-events: none; z-index: 999999; transform: translate(-50%,-50%); box-shadow: 0 0 12px var(--blue); transition: width .2s, height .2s, box-shadow .2s, opacity .2s; opacity: 0; }
-#cur.hover { width: 22px; height: 22px; background: var(--blue); box-shadow: 0 0 20px var(--blue), 0 0 40px rgba(91,200,245,.45); }
+#cur { position: fixed; width: 24px; height: 24px; background: transparent; border: none; pointer-events: none; z-index: 999999; transform: translate(-2px,-2px); filter: drop-shadow(0 0 8px rgba(91,200,245,.6)); transition: transform .15s ease, opacity .2s; opacity: 0; }
+#cur.hover { transform: translate(-2px,-2px) scale(1.2); filter: drop-shadow(0 0 14px var(--blue)); }
 @keyframes fadeSlideUp {
   from { opacity: 0; transform: translateY(18px); }
   to { opacity: 1; transform: translateY(0); }
