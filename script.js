@@ -78,9 +78,18 @@ function initVideoLoader() {
   if (sessionStorage.getItem('portfolio_entered') || sessionStorage.getItem('portfolio_view')) {
     const app = document.getElementById('app');
     loader.style.display = 'none';
-    if (app) { app.style.display = 'block'; app.style.opacity = '1'; }
+    if (app) {
+      app.style.display = 'block';
+      app.style.opacity = '0';
+    }
     initCardThumbs(); buildProjectCards(); initScrollSystem();
     initScrollReveal(); initGlobe(); buildQuote(); bindHover(); initCareerLine();
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      if (app) {
+        app.style.transition = 'opacity 0.55s ease';
+        app.style.opacity = '1';
+      }
+    }));
     return;
   }
 
