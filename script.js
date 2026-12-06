@@ -668,6 +668,19 @@ window.addEventListener('beforeunload',()=>{
     sessionStorage.setItem('portfolio_scroll',String(sc.scrollTop));
   }
 });
+(function observeHome(){
+  const home=document.getElementById('section-home');
+  const sc=document.getElementById('scroll-container');
+  if(!home||!sc)return;
+  home.classList.add('in-view');
+  const obs=new IntersectionObserver(entries=>{
+    entries.forEach(e=>{
+      if(e.isIntersecting)home.classList.add('in-view');
+      else home.classList.remove('in-view');
+    });
+  },{root:sc,threshold:0.25});
+  obs.observe(home);
+})();
 (function restoreView(){
   const savedScroll=sessionStorage.getItem('portfolio_scroll');
   if(savedScroll!==null&&sessionStorage.getItem('portfolio_entered')){
