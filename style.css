@@ -710,11 +710,10 @@ a.pd-stack-tag { text-decoration: none; cursor: none; }
   }
 }
 @media(max-width:700px){
-  .hc-contact-bar { cursor: auto; font-size: .85rem; width: clamp(130px,40vw,180px); }
-}
-@media(max-width:700px){
+  .hc-contact-bar { cursor: auto; width: 170px; height: 46px; }
+  .hc-contact-bar .orbit-label { font-size: .92rem; }
   .home-center{padding:.5rem 0; order:-1;}
-  .hc-wrap{width:clamp(130px,40vw,180px);height:clamp(130px,40vw,180px);}
+  .hc-wrap{width:clamp(200px,60vw,280px);height:clamp(200px,60vw,280px);}
 }
 
 /* ── WHAT I DO ── */
