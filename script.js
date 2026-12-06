@@ -678,10 +678,14 @@ window.addEventListener('beforeunload',()=>{
   if(!saved)return;
   if(saved==='projects'){
     openProjectsFull();
+    const o=document.getElementById('page-projects-full');
+    if(o)o.classList.add('visible');
   }else if(saved.startsWith('detail:')){
     const idx=parseInt(saved.slice(7),10);
     if(!isNaN(idx)&&PROJECTS[idx]){
       openProjectsFull();
+      const o=document.getElementById('page-projects-full');
+      if(o)o.classList.add('visible');
       openDetail(idx);
     }
   }
