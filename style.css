@@ -632,7 +632,7 @@ a.pd-stack-tag { text-decoration: none; cursor: none; }
 /* ── HERO PHOTO ── */
 .home-center { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:0 2vw; }
 .hc-wrap { position:relative; width:clamp(270px,33vw,390px); height:clamp(270px,33vw,390px); }
-.hc-photo { width:100%; height:100%; border-radius:0; object-fit:contain; display:block; position:relative; z-index:2; }
+.hc-photo { width:100%; height:100%; border-radius:0; object-fit:contain; display:block; position:relative; z-index:2; filter:brightness(1.15) contrast(1.08) drop-shadow(0 0 12px rgba(91,200,245,.25)); }
 .hc-ring, .hc-wrap::after { display:none; }
 @keyframes hcRing { from{transform:rotate(0deg)} to{transform:rotate(360deg)} }
 @keyframes hcPulse { 0%,100%{opacity:.5;transform:scale(1)} 50%{opacity:1;transform:scale(1.06)} }
