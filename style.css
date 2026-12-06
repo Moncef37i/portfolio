@@ -48,6 +48,11 @@ html, body { width: 100%; height: 100%; background: var(--bg); overflow: hidden;
 #section-home.in-view .home-left { animation: fadeSlideUp 0.6s cubic-bezier(.22,1,.36,1) 0.05s both; }
 #section-home.in-view .home-center { animation: fadeSlideUp 0.65s cubic-bezier(.22,1,.36,1) 0.15s both; }
 #section-home.in-view .home-right { animation: fadeSlideUp 0.6s cubic-bezier(.22,1,.36,1) 0.25s both; }
+@keyframes heroFloat {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-10px); }
+}
+.hc-photo { animation: heroFloat 3.6s ease-in-out infinite; }
 #cur.visible { opacity: 1; }
 #curDot { position: fixed; border-radius: 50%; width: 5px; height: 5px; background: var(--blue); pointer-events: none; z-index: 1000000; transform: translate(-50%,-50%); box-shadow: 0 0 6px var(--blue); opacity: 0; }
 #curDot.visible { opacity: 1; }
