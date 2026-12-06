@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Souilah Moncef</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>💼</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="progress-top"></div>
+<canvas id="galaxy-canvas"></canvas>
+<div id="cur"></div>
+<div id="curDot"></div>
+
+<!-- LOADER -->
+<div id="ld-flash"></div>
+<div id="loader">
+  <!-- Top progress bar -->
+  <div id="ld-progress"><div id="ld-progress-bar"></div></div>
+  <!-- Fullscreen background video -->
+  <video id="ld-video" playsinline
+    src="audio/Blender Hyperspace Jump.mp4">
+  </video>
+
+  <!-- Center text -->
+  <div class="ld-center-text">
+    <div class="ld-text" id="ldText1">ENTERING THE UNIVERSE...</div>
+    <div class="ld-text ld-text-big" id="ldText2">WELCOME TO MY UNIVERSE</div>
+  </div>
+  <!-- Bottom right boot log -->
+  <div class="ld-boot-log" id="ldBootLog">
+    <span class="ld-boot-line" id="ldBoot1">INITIALIZING SYSTEMS...</span>
+    <span class="ld-boot-line" id="ldBoot2">LOADING ASSETS...</span>
+    <span class="ld-boot-line" id="ldBoot3">CALIBRATING HYPERDRIVE...</span>
+    <span class="ld-boot-line" id="ldBoot4">JUMP COORDINATES SET</span>
+  </div>
+</div>
+
+<div id="app">
+
+  <!-- SIDEBAR -->
+  <div class="sidebar">
+    <a class="social-item" href="https://github.com/Moncef37i" target="_blank">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg></span>
+    </a>
+    <a class="social-item" href="https://www.linkedin.com/in/moncef-souilah37i/" target="_blank">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg></span>
+    </a>
+    <a class="social-item" href="https://wa.me/213673940984" target="_blank">
+      <span class="social-icon"><svg viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg></span>
+    </a>
+    <a class="cv-side" href="#" onclick="downloadCV(event)">
+      <span class="cv-side-label">CV</span>
+    </a>
+  </div>
+
+  <!-- NAV -->
+  <nav>
+    <div class="nav-left">
+      <div class="nav-logo" id="smLogo">
+        <span class="logo-letter vis">S</span><span class="logo-letter vis">M</span>
+      </div>
+    </div>
+    <div class="nav-email-wrap">
+      <button class="nav-email" id="emailBtn" onclick="copyEmail()">
+        <span class="copy-flash">Copied!</span>
+        <span class="nav-email-text">souilahmoncef99@gmail.com</span>
+      </button>
+      <span class="nav-email-hint">Click to copy email</span>
+    </div>
+    <div class="nav-right">
+      <button class="nav-link nav-link-icon" id="navHome" onclick="scrollToSection('home')" title="Home">
+        <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+      </button>
+      <button class="nav-link" id="navAbout" onclick="scrollToSection('about')">About</button>
+      <button class="nav-link" id="navProjects" onclick="scrollToSection('projects')">Projects</button>
+      <button class="nav-link" id="navContact" onclick="scrollToSection('contact')">Contact</button>
+    </div>
+  </nav>
+
+  <!-- SINGLE SCROLL CONTAINER -->
+  <div id="scroll-container">
+
+    <!-- HOME -->
+    <section class="scroll-section section-home" id="section-home">
+      <div class="home-glow"></div>
+      <div class="home-content">
+        <div class="home-left">
+          <p class="hl-hello">Hello! I'm</p>
+          <h1 class="hl-name"><span class="hl-souilah">SOUILAH</span><span class="hl-moncef">MONCEF</span></h1>
+        </div>
+        <div class="home-center">
+          <div class="hc-wrap">
+            <div class="hc-ring"></div>
+            <img class="hc-photo" src="images/me.png" alt="Souilah Moncef" />
+          </div>
+          <a class="hc-contact-bar" href="https://wa.me/213673940984" target="_blank" rel="noopener">GET IN TOUCH</a>
+        </div>
+        <div class="home-right">
+          <p class="hr-an">Full Stack</p>
+          <h2 class="hr-role"><span class="r1">Web</span><span class="r2">Developer</span></h2>
+        </div>
+      </div>
+    </section>
+
+    <!-- WHAT I DO -->
+    <section class="scroll-section section-whatido" id="section-whatido">
+      <div class="wid-layout">
+        <div class="wid-left">
+          <h2 class="ab-big-title wid-title"><span class="wid-white">WHAT I</span> <span class="wid-blue">DO</span></h2>
+          <div class="ab-underline"></div>
+        </div>
+        <div class="wid-right wid-cards-anim">
+          <div class="wid-card">
+            <div class="wid-card-inner">
+              <div class="wid-card-header">
+                <div class="wid-card-texts">
+                  <div class="wid-card-title">FRONT-END DEVELOPMENT</div>
+                  <div class="wid-card-sub">Responsive interfaces &amp; visual experiences</div>
+                </div>
+                <div class="wid-arrow">&#8964;</div>
+              </div>
+              <div class="wid-card-desc">I craft fast, responsive, and visually polished interfaces using HTML, CSS and JavaScript. From smooth scroll animations to interactive React components, I focus on delivering pixel-perfect UIs that feel alive and engage users from the first second.</div>
+              <div class="wid-card-body"><div class="wid-tags">
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">HTML</a>
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a>
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">JavaScript</a>
+                <a class="wid-tag" href="https://react.dev" target="_blank">React</a>
+                <span class="wid-tag">Animations</span>
+              </div></div>
+            </div>
+            <div class="wid-corner wid-tl"></div><div class="wid-corner wid-tr"></div>
+            <div class="wid-corner wid-bl"></div><div class="wid-corner wid-br"></div>
+          </div>
+          <div class="wid-card">
+            <div class="wid-card-inner">
+              <div class="wid-card-header">
+                <div class="wid-card-texts">
+                  <div class="wid-card-title">FULL-STACK DEVELOPMENT</div>
+                  <div class="wid-card-sub">Complete web apps from front to back</div>
+                </div>
+                <div class="wid-arrow">&#8964;</div>
+              </div>
+              <div class="wid-card-desc">I build complete web applications end-to-end — from database design in MySQL to server-side logic in PHP and dynamic client interactions in JavaScript. Whether it is an e-commerce platform, a task manager or a custom CMS, I handle the full stack with clean architecture and performance in mind.</div>
+              <div class="wid-card-body"><div class="wid-tags">
+                <a class="wid-tag" href="https://www.php.net" target="_blank">PHP</a>
+                <a class="wid-tag" href="https://www.mysql.com" target="_blank">MySQL</a>
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank">JavaScript</a>
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/CSS" target="_blank">CSS</a>
+                <a class="wid-tag" href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">HTML</a>
+              </div></div>
+            </div>
+            <div class="wid-corner wid-tl"></div><div class="wid-corner wid-tr"></div>
+            <div class="wid-corner wid-bl"></div><div class="wid-corner wid-br"></div>
+          </div>
+          <div class="wid-card">
+            <div class="wid-card-inner">
+              <div class="wid-card-header">
+                <div class="wid-card-texts">
+                  <div class="wid-card-title">UI / UX DESIGN</div>
+                  <div class="wid-card-sub">Pixel-perfect design &amp; smooth interactions</div>
+                </div>
+                <div class="wid-arrow">&#8964;</div>
+              </div>
+              <div class="wid-card-desc">I design interfaces that are both beautiful and intuitive. Using Figma and Canva I create wireframes, mockups and design systems that translate seamlessly into code. Every spacing decision, color choice and micro-interaction is intentional — because great UX is invisible but always felt.</div>
+              <div class="wid-card-body"><div class="wid-tags">
+                <a class="wid-tag" href="https://figma.com" target="_blank">Figma</a>
+                <a class="wid-tag" href="https://www.canva.com" target="_blank">Canva</a>
+                <span class="wid-tag">Responsive Design</span>
+                <span class="wid-tag">Pixel-perfect UI</span>
+              </div></div>
+            </div>
+            <div class="wid-corner wid-tl"></div><div class="wid-corner wid-tr"></div>
+            <div class="wid-corner wid-bl"></div><div class="wid-corner wid-br"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ABOUT ME -->
+    <section class="scroll-section section-about" id="section-about">
+      <div class="about-content">
+        <h1 class="ab-big-title" id="aboutTitle"><span class="ab-title-white">ABOUT</span> <span class="ab-title-blue">ME</span></h1>
+        <div class="ab-underline" id="aboutUnderline"></div>
+        <div class="ab-quote-wrap" id="aboutQuote">
+          <p class="ab-quote-text" id="abQuoteText"></p>
+        </div>
+      </div>
+    </section>
+
+    <!-- CAREER & EXPERIENCE -->
+    <section class="scroll-section section-career" id="section-career">
+      <div class="career-title-wrap">
+        <h2 class="ab-big-title career-title-1"><span class="ab-title-white">MY CAREER &</span></h2>
+        <h2 class="ab-big-title career-title-2"><span class="ab-title-blue">EXPERIENCE</span></h2>
+        <div class="ab-underline career-title-ul"></div>
+      </div>
+      <div class="career-wrap">
+        <div class="career-line-track">
+          <div class="career-line-bg"></div>
+          <div class="career-line-fill" id="careerLineFill"></div>
+          <div class="career-line-dot" id="careerLineDot"></div>
+        </div>
+        <div class="career-entries">
+          <div class="career-entry"><div class="career-left"><div class="career-role">Learning &amp; Growing</div><div class="career-type">Self-Development</div></div><div class="career-year">NOW</div><div class="career-right"><p class="career-desc">Continuously exploring new technologies, pushing limits daily and building personal projects that challenge and inspire.</p></div></div>
+          <div class="career-entry"><div class="career-left"><div class="career-role">Full-Stack Developer</div><div class="career-type">Freelance &amp; Projects</div></div><div class="career-year">2025</div><div class="career-right"><p class="career-desc">Building complete web apps with PHP, Node.js, MySQL, REST APIs, JavaScript, TypeScript, React, Tailwind CSS and Vite for clients and personal projects.</p></div></div>
+          <div class="career-entry"><div class="career-left"><div class="career-role">Front-End Developer</div><div class="career-type">Personal Projects</div></div><div class="career-year">2024</div><div class="career-right"><p class="career-desc">Started creating responsive websites with HTML, CSS and JavaScript, focused on clean UI and smooth interactions.</p></div></div>
+          <div class="career-entry"><div class="career-left"><div class="career-role">Computer Science Studies</div><div class="career-type">Institut</div></div><div class="career-year">2022</div><div class="career-right"><p class="career-desc">Began formal education in computer science, learning algorithms, data structures and programming fundamentals.</p></div></div>
+          <div class="career-entry"><div class="career-left"><div class="career-role">Discovered Web Dev</div><div class="career-type">Self-Development</div></div><div class="career-year">2021</div><div class="career-right"><p class="career-desc">Fell in love with web development, started learning HTML and CSS, built first pages and never looked back.</p></div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TECH STACK -->
+    <section class="scroll-section section-techstack" id="section-techstack">
+      <h2 class="ab-big-title" id="techStackTitle"><span class="ab-title-white">TECH</span> <span class="ab-title-blue">STACK</span></h2>
+      <div class="ab-underline" id="techStackUnderline"></div>
+      <div class="ab-globe-wrap" id="abGlobeSection">
+        <canvas id="globeCanvas"></canvas>
+      </div>
+    </section>
+
+    <!-- STRENGTHS -->
+    <section class="scroll-section section-strengths" id="section-strengths">
+      <h2 class="ab-big-title" id="strengthsTitle"><span class="ab-title-white">CORE</span> <span class="ab-title-blue">STRENGTHS</span></h2>
+      <div class="ab-underline" id="strengthsUnderline"></div>
+      <div class="ab-strengths-grid">
+        <div class="ab-strength-card">
+          <div class="ab-strength-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z"/></svg></div>
+          <span class="ab-strength-name">Problem Solving</span>
+          <p class="ab-strength-desc">Breaking complex challenges into elegant, efficient solutions</p>
+        </div>
+        <div class="ab-strength-card">
+          <div class="ab-strength-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
+          <span class="ab-strength-name">Performance Optimization</span>
+          <p class="ab-strength-desc">Writing fast, lean code that scales under any pressure</p>
+        </div>
+        <div class="ab-strength-card">
+          <div class="ab-strength-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg></div>
+          <span class="ab-strength-name">Clean Architecture</span>
+          <p class="ab-strength-desc">Structured, maintainable and scalable codebases from day one</p>
+        </div>
+        <div class="ab-strength-card">
+          <div class="ab-strength-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01"/></svg></div>
+          <span class="ab-strength-name">UI/UX Detail Focus</span>
+          <p class="ab-strength-desc">Pixel-perfect interfaces with smooth, intentional interactions</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJECTS -->
+    <section class="scroll-section section-projects" id="section-projects">
+      <div class="proj-section-header">
+        <h2 class="ab-big-title" id="projectsTitle"><span class="ab-title-white">MY</span> <span class="ab-title-blue">WORK</span></h2>
+        <div class="ab-underline" id="projectsUnderline"></div>
+      </div>
+      <div class="proj-hscroll-wrapper" id="projHscrollWrapper">
+        <div class="proj-hscroll-track" id="projHscrollTrack"></div>
+      </div>
+      <div class="proj-see-all-wrap">
+        <button class="proj-see-all-btn" onclick="openProjectsFull()">See All Works &#8594;</button>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section class="scroll-section section-contact ab-section--contact" id="section-contact">
+      <div class="ab-contact-grid">
+        <div class="ab-contact-col ab-contact-left">
+          <div class="ab-contact-name">
+            <span class="ab-contact-name-blue">SOUILAH</span>
+            <span class="ab-contact-name-white">MONCEF</span>
+          </div>
+          <div class="ab-contact-info-group">
+            <div class="ab-contact-label">Email</div>
+            <a class="ab-contact-email" id="abContactEmail" onclick="copyAbEmail(event)"><span class="__cf_email__" data-cfemail="fa89958f93969b92979594999f9cc3c3ba9d979b9396d4999597"><span class="__cf_email__" data-cfemail="44372b312d28252c292b2a2721227d7d042329252d286a272b29"><span class="__cf_email__" data-cfemail="cfbca0baa6a3aea7a2a0a1acaaa9f6f68fa8a2aea6a3e1aca0a2"><span class="__cf_email__" data-cfemail="daa9b5afb3b6bbb2b7b5b4b9bfbce3e39abdb7bbb3b6f4b9b5b7"><span class="__cf_email__" data-cfemail="661509130f0a070e0b09080503005f5f26010b070f0a4805090b"><span class="__cf_email__" data-cfemail="44372b312d28252c292b2a2721227d7d042329252d286a272b29">souilahmoncef99@gmail.com</span></span></span></span></span></span></a>
+            <span class="ab-contact-copied" id="abEmailCopied">Copied!</span>
+          </div>
+          <div class="ab-contact-info-group">
+            <div class="ab-contact-label">Location</div>
+            <div class="ab-contact-value">Algeria</div>
+          </div>
+        </div>
+        <div class="ab-contact-col ab-contact-mid">
+          <div class="ab-contact-label">Social</div>
+          <a class="ab-contact-social" href="https://github.com/Moncef37i" target="_blank">
+            <span class="ab-contact-social-row">Github <span class="ab-social-arrow">&#8599;</span></span>
+            <span class="ab-social-line"></span>
+          </a>
+          <a class="ab-contact-social" href="https://www.linkedin.com/in/moncef-souilah37i/" target="_blank">
+            <span class="ab-contact-social-row">Linkedin <span class="ab-social-arrow">&#8599;</span></span>
+            <span class="ab-social-line"></span>
+          </a>
+          <a class="ab-contact-social" href="https://wa.me/213673940984" target="_blank">
+            <span class="ab-contact-social-row">WhatsApp <span class="ab-social-arrow">&#8599;</span></span>
+            <span class="ab-social-line"></span>
+          </a>
+        </div>
+        <div class="ab-contact-col ab-contact-right">
+          <div class="ab-contact-footer">
+            <div class="ab-contact-credit">Designed and Developed by <span class="ab-contact-name-blue">SOUILAH</span> <span class="ab-contact-name-white">MONCEF</span></div>
+            <div class="ab-contact-copy">&#169; 2026</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div><!-- /scroll-container -->
+
+  <!-- FULL PROJECTS OVERLAY -->
+  <div id="page-projects-full">
+    <div id="proj-grid-view">
+      <button class="icon-back-btn" onclick="closeProjectsFull()">
+        <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+      </button>
+      <div class="proj-grid-header">
+        <div class="pgh-title">MY <span>PROJECTS</span></div>
+      </div>
+      <div class="proj-rows-wrap">
+        <div class="proj-row">
+          <div class="proj-card" onclick="openDetail(0)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-0" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-0" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M18 8h1a4 4 0 010 8h-1"/><path d="M2 8h16v9a4 4 0 01-4 4H6a4 4 0 01-4-4V8z"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Coffee <span style="color:var(--blue)">Shop</span></div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(1)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-1" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-1" class="pc-img-inner"><svg viewBox="0 0 24 24"><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 4v3h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Location <span style="color:var(--blue)">Voiture</span></div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span><span class="pc-tag">JS</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(2)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-2" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-2" class="pc-img-inner"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12l2.5 2.5L16 9"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Portfolio</div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span><span class="pc-tag">JS</span><span class="pc-tag">React</span></div></div>
+          </div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-card" onclick="openDetail(3)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-3" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-3" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Travel <span style="color:var(--blue)">Agency</span></div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span><span class="pc-tag">JS</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(4)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-4" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-4" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M12 2C8 2 5 5 5 9c0 5 7 13 7 13s7-8 7-13c0-4-3-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">PureSmile <span style="color:var(--blue)">Dentistry</span></div><div class="pc-tags"><span class="pc-tag">React</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(5)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-5" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-5" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M3 11l19-9-9 19-2-8-8-2z"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title"><span style="color:#ffffff">Tavola</span> <span style="color:var(--blue)">Restaurant</span></div><div class="pc-tags"><span class="pc-tag">React</span></div></div>
+          </div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-card" onclick="openDetail(6)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-6" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-6" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 01-2 2H5a2 2 0 01-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">The Golden <span style="color:var(--blue)">Atrium</span></div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span><span class="pc-tag">JS</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(7)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-7" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-7" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M22 10L12 5 2 10l10 5 10-5zM6 12v5c0 2 2 3 6 3s6-1 6-3v-5" /></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">SmartSchool <span style="color:var(--blue)">DZ</span></div><div class="pc-tags"><span class="pc-tag">React</span><span class="pc-tag">Tailwind</span></div></div>
+          </div>
+          <div class="proj-card" onclick="openDetail(8)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-8" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-8" class="pc-img-inner"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Portfolio <span style="color:var(--blue)">Template</span></div><div class="pc-tags"><span class="pc-tag">HTML</span><span class="pc-tag">CSS</span><span class="pc-tag">JS</span></div></div>
+          </div>
+        </div>
+        <div class="proj-row">
+          <div class="proj-card" onclick="openDetail(9)">
+            <div class="pc-img" style="position:relative;overflow:hidden;">
+              <img id="pc-ti-9" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top;opacity:0;transition:opacity .4s;" alt="">
+              <div id="pc-fb-9" class="pc-img-inner"><svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg></div>
+            </div>
+            <div class="pc-body"><div class="pc-title">Path<span style="color:var(--blue)">Weaver</span></div><div class="pc-tags"><span class="pc-tag">React</span><span class="pc-tag">JS</span><span class="pc-tag">CSS</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div id="proj-detail-view">
+      <div class="pd-topbar">
+        <button class="pd-back" onclick="closeDetail()">
+          <svg viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"/></svg>
+        </button>
+        <div class="pd-crumb">Projects / <b id="pd-crumb-name">&#8212;</b></div>
+      </div>
+      <div class="pd-body">
+        <div class="pd-screenshot">
+          <img id="pd-screenshot-img" src="" alt="Project Screenshot" style="display:none;">
+          <div class="pd-scan-line"></div>
+          <div class="pd-shot-inner" id="pd-shot-placeholder">
+            <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+            <div class="pd-shot-label">SCREENSHOT</div>
+          </div>
+          <div class="pd-corner tl"></div><div class="pd-corner tr"></div>
+          <div class="pd-corner bl"></div><div class="pd-corner br"></div>
+        </div>
+        <div class="pd-info">
+          <div>
+            <div class="pd-proj-index" id="pd-index">PROJECT 00</div>
+            <div class="pd-proj-name" id="pd-name">&#8212;</div>
+          </div>
+          <div class="pd-divider"></div>
+          <div class="pd-section"><div class="pd-section-lbl">Description</div><div class="pd-desc" id="pd-desc">&#8212;</div></div>
+          <div class="pd-section"><div class="pd-section-lbl">Tech Stack</div><div class="pd-stack" id="pd-stack"></div></div>
+          <div class="pd-actions">
+            <a class="pd-btn pd-btn-primary" id="pd-demo" href="#" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>Live Demo
+            </a>
+            <a class="pd-btn pd-btn-outline" id="pd-github" href="https://github.com/Moncef37i" target="_blank">
+              <svg viewBox="0 0 24 24"><path d="M12 2C6.477 2 2 6.477 2 12c0 4.418 2.865 8.166 6.839 9.489.5.092.682-.217.682-.483 0-.237-.009-.868-.013-1.703-2.782.604-3.369-1.341-3.369-1.341-.454-1.155-1.11-1.462-1.11-1.462-.908-.62.069-.608.069-.608 1.003.07 1.531 1.03 1.531 1.03.892 1.529 2.341 1.088 2.91.832.092-.647.35-1.088.636-1.338-2.22-.253-4.555-1.11-4.555-4.943 0-1.091.39-1.984 1.029-2.683-.103-.253-.446-1.27.098-2.647 0 0 .84-.269 2.75 1.025A9.578 9.578 0 0112 6.836a9.59 9.59 0 012.504.337c1.909-1.294 2.747-1.025 2.747-1.025.546 1.377.202 2.394.1 2.647.64.699 1.028 1.592 1.028 2.683 0 3.842-2.339 4.687-4.566 4.935.359.309.678.919.678 1.852 0 1.336-.012 2.415-.012 2.743 0 .267.18.579.688.481C19.138 20.163 22 16.418 22 12c0-5.523-4.477-10-10-10z"/></svg>GitHub
+            </a>
+          </div>
+                </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="script.js?v=2"></script>
+</body>
+</html>
